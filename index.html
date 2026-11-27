@@ -2,11 +2,17 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#120c08">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="DOOG: O Cão do Sertão">
+<meta property="og:description" content="Um tiro em primeira pessoa estilo anos 90 com um cachorro no interior do Ceará. Jogue grátis no navegador.">
+<meta property="og:image" content="capa.png">
+<link rel="icon" href="capa.png">
 <title>DOOG: O Cão do Sertão</title>
 <meta name="description" content="DOOG: O Cão do Sertão — um tiro em primeira pessoa estilo anos 90 com um cachorro no interior do Ceará. Um jogo de Kirk.">
 <style>
-html,body{margin:0;height:100%;background:#120c08;overflow:hidden}
+html,body{margin:0;height:100%;background:#120c08;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{display:flex;align-items:center;justify-content:center}
 #tela{image-rendering:pixelated;image-rendering:crisp-edges;display:block;cursor:crosshair;background:#000}
 </style>
@@ -153,6 +159,58 @@ function wrapText(s, maxChars) {
   } return out;
 }
 
+
+// ---- i18n.js ----
+// ===================== IDIOMAS (português / inglês) =====================
+let LANG = 'pt';
+try { const sv = localStorage.getItem('doog_lang'); if (sv) LANG = sv; else if (typeof navigator !== 'undefined' && !/^pt/i.test(navigator.language || 'pt')) LANG = 'en'; } catch (e) { }
+const EN = {
+  // menus
+  'NOVO JOGO': 'NEW GAME', 'CONTINUAR': 'CONTINUE', 'RECORDES': 'RECORDS', 'OPÇÕES': 'OPTIONS', 'COMO JOGAR': 'HOW TO PLAY', 'SAIR PRO TÍTULO': 'QUIT TO TITLE',
+  'ESCOLHA O EPISÓDIO': 'CHOOSE EPISODE', 'DIFICULDADE': 'DIFFICULTY', 'VOLTAR': 'BACK', 'TELA CHEIA': 'FULLSCREEN', 'SIM': 'ON', 'NÃO': 'OFF',
+  'MÚSICA': 'MUSIC', 'SONS': 'SOUND', 'VOZES': 'VOICES', 'CÂMERA': 'CAMERA', 'IDIOMA': 'LANGUAGE', 'PORTUGUÊS': 'PORTUGUÊS', 'ENGLISH': 'ENGLISH', 'CONTROLES DE TOQUE': 'TOUCH CONTROLS', 'AUTO': 'AUTO',
+  'O CÃO DO SERTÃO': 'THE BACKLANDS DOG', 'APERTE ENTER': 'PRESS ENTER', 'TOQUE PARA COMEÇAR': 'TAP TO START', 'UM JOGO DE KIRK': 'A GAME BY KIRK',
+  'ESC PARA VOLTAR': 'ESC TO GO BACK', 'APERTE ESC PARA VOLTAR': 'PRESS ESC TO GO BACK', 'FASE': 'LEVEL', 'TEMPO': 'TIME', 'DERR.': 'K.O.', 'SEGR.': 'SECR.',
+  // episódios / dificuldades / fases
+  'O SÍTIO': 'THE FARM', 'A VILA': 'THE VILLAGE', 'O SERTÃO BRABO': 'THE WILD BACKLANDS', 'A EXCURSÃO CHEGOU': 'THE FIELD TRIP HAS ARRIVED', 'BAGUNÇA NA FEIRA': 'CHAOS AT THE FAIR', 'O RECREIO NUNCA ACABA': 'RECESS NEVER ENDS',
+  'SOU SÓ UM FILHOTE': "I'M JUST A PUPPY", 'NÃO ME DÁ BANHO': "DON'T GIVE ME A BATH", 'LATE MAS NÃO MORDE': 'ALL BARK, NO BITE', 'CABRA DA PESTE': 'TOUGH AS LEATHER', 'PESADELO DO SERTÃO': 'BACKLANDS NIGHTMARE',
+  'O TERREIRO': 'THE YARD', 'A CASA DE FARINHA': 'THE FLOUR MILL', 'O CURRAL': 'THE CORRAL', 'O AÇUDE': 'THE RESERVOIR', 'A FEIRA': 'THE FAIR', 'A IGREJINHA': 'THE LITTLE CHURCH',
+  'A ESCOLA MUNICIPAL': 'THE TOWN SCHOOL', 'A DIRETORIA': "THE PRINCIPAL'S OFFICE", 'A ESTRADA DE TERRA': 'THE DIRT ROAD', 'O LAJEDO': 'THE STONE FLATS', 'A SERRA': 'THE MOUNTAIN', 'O ÚLTIMO RECREIO': 'THE LAST RECESS',
+  // HUD / intermissão / morte
+  'MUNIÇÃO': 'AMMO', 'SAÚDE': 'HEALTH', 'ARMAS': 'ARMS', 'ARMADURA': 'ARMOR', 'CONCLUÍDO': 'COMPLETE', 'DERRUBADOS': 'KNOCKOUTS', 'ITENS': 'ITEMS', 'SEGREDOS': 'SECRETS', 'PAR': 'PAR', 'PRÓXIMO': 'NEXT',
+  'VOCÊ FOI PEGO!': 'YOU GOT CAUGHT!', 'APERTE ESPAÇO PARA TENTAR DE NOVO': 'PRESS SPACE TO TRY AGAIN', 'TOQUE PARA TENTAR DE NOVO': 'TAP TO TRY AGAIN',
+  // mensagens do jogo
+  'DERRUBE O CHEFE PARA VENCER!': 'KNOCK OUT THE BOSS TO WIN!', 'VOCÊ ACHOU UM SEGREDO!': 'YOU FOUND A SECRET!', 'VOCÊ FOI PEGO! VÃO TE DAR BANHO!': "YOU GOT CAUGHT! IT'S BATH TIME!",
+  'O CHEFE CAIU! O SERTÃO É SEU!': 'THE BOSS IS DOWN! THE BACKLANDS ARE YOURS!', 'ÊTA! SAÍDA!': 'YEEHAW! EXIT!',
+  'PRECISA DA CHAVE AZUL!': 'YOU NEED THE BLUE KEY!', 'PRECISA DA CHAVE AMARELA!': 'YOU NEED THE YELLOW KEY!', 'PRECISA DA CHAVE VERMELHA!': 'YOU NEED THE RED KEY!',
+  'PEGOU A CHAVE AZUL!': 'PICKED UP THE BLUE KEY!', 'PEGOU A CHAVE AMARELA!': 'PICKED UP THE YELLOW KEY!', 'PEGOU A CHAVE VERMELHA!': 'PICKED UP THE RED KEY!',
+  'PEGOU UM PUNHADO DE RAÇÃO.': 'PICKED UP A HANDFUL OF KIBBLE.', 'PEGOU UM SACO DE RAÇÃO!': 'PICKED UP A BAG OF KIBBLE!', 'PEGOU 4 BOLINHAS DE TÊNIS.': 'PICKED UP 4 TENNIS BALLS.',
+  'PEGOU UMA CAIXA DE BOLINHAS!': 'PICKED UP A BOX OF BALLS!', 'PEGOU UM OSSO.': 'PICKED UP A BONE.', 'PEGOU UMA CESTA DE OSSOS!': 'PICKED UP A BASKET OF BONES!',
+  'PEGOU UMA CAIXA DE FOGOS.': 'PICKED UP A BOX OF FIREWORKS.', 'PEGOU UM PACOTÃO DE FOGOS DE SÃO JOÃO!': 'PICKED UP A HUGE PACK OF FESTIVAL FIREWORKS!',
+  'BISCOITINHO DE OSSO.': 'BONE BISCUIT.', 'CHAPÉU DE COURO.': 'LEATHER HAT.', 'PETISCO DE CARNE.': 'MEAT TREAT.', 'MARMITA DA VÓ!': "GRANDMA'S LUNCHBOX!", 'MARMITA QUE VOCÊ PRECISAVA MUITO!': 'A LUNCHBOX YOU REALLY NEEDED!',
+  'PEGOU A COLEIRA DE COURO.': 'PICKED UP THE LEATHER COLLAR.', 'PEGOU O GIBÃO DE VAQUEIRO!': "PICKED UP THE COWBOY'S LEATHER JACKET!",
+  'RAPADURA! MORDIDA TURBINADA!': 'RAPADURA! TURBO BITE!', 'FITINHA DO PADRE CÍCERO! NINGUÉM TE PEGA!': 'LUCKY RIBBON! NOBODY CAN TOUCH YOU!', 'POEIRÃO! QUASE INVISÍVEL!': 'DUST CLOUD! ALMOST INVISIBLE!',
+  'BOTA DE VAQUEIRO! PODE PISAR NA BRASA.': 'COWBOY BOOTS! YOU CAN WALK ON EMBERS.', 'LAMPARINA! TUDO CLARINHO.': 'OIL LAMP! EVERYTHING IS BRIGHT.', 'MAPA DO CANGACEIRO!': "THE OUTLAW'S MAP!",
+  'CUSCUZ COM OVO! +100 DE SAÚDE!': 'CUSCUZ WITH EGG! +100 HEALTH!', 'BAIÃO DE DOIS! SAÚDE E ARMADURA NO MÁXIMO!': 'RICE AND BEANS! MAX HEALTH AND ARMOR!', 'BORNAL! CABE O DOBRO DE MUNIÇÃO!': 'SATCHEL! CARRY TWICE THE AMMO!',
+  'ROÇADEIRA! VAMOS CORTAR ESSA BAGUNÇA!': "WEED WHACKER! LET'S CUT THIS MESS!", 'LANÇADOR DE BOLINHAS!': 'BALL LAUNCHER!', 'LATIDÃO! AU AU AU AU!': 'MEGA BARK! WOOF WOOF WOOF!',
+  'LANÇA-OSSOS!': 'BONE LAUNCHER!', 'BUSCA-PÉ! FOGO NO PARQUINHO!': 'FIRECRACKER! FIRE ON THE PLAYGROUND!', 'O SANFONÃO DO SERTÃO! OXE!': 'THE BIG BACKLANDS ACCORDION! WHOA!',
+  'MODO SANTO CACHORRO LIGADO': 'HOLY DOG MODE ON', 'MODO SANTO CACHORRO DESLIGADO': 'HOLY DOG MODE OFF', 'TUDO LIBERADO, CABRA!': 'EVERYTHING UNLOCKED, PARTNER!', 'MAPA COMPLETO': 'FULL MAP',
+  'MÚSICA LIGADA': 'MUSIC ON', 'MÚSICA DESLIGADA': 'MUSIC OFF', 'SENSIBILIDADE DA CÂMERA': 'CAMERA SENSITIVITY', '- E + PARA AJUSTAR': '- AND + TO ADJUST',
+};
+const EN_SIGHT = {
+  estudante: ['HEY, DOGGY!', 'GET HIM!', 'COME HERE, BOY!', 'LOOK, A DOG!'], atleta: ['GO TEAM!', 'GET HIM, GET HIM!', 'GOAL!'], nerd: ['I CALCULATED YOUR ROUTE!', 'THE DOG THEOREM!', 'THIS GOES IN THE REPORT!'],
+  valentao: ['OUT OF MY WAY!', "I'M GONNA GET YOU!"], gremio: ['ATTENTION, STUDENTS!', 'GENERAL ASSEMBLY!'], zelador: ['WHO DIRTIED MY FLOOR?', 'DOGS BELONG OUTSIDE!'],
+  chefe: ['THE BOSS IS HERE!'], diretor: ['YOU ARE SUSPENDED!', "TO THE PRINCIPAL'S OFFICE, NOW!"], coordenadora: ['SILENCE IN CLASS!', 'RECESS IS OVER!'],
+};
+const EPTEXT_EN = [
+  'THE DOG CHASED THE FIELD TRIP OFF THE FARM, AND THE HEAD JANITORS SAT BY THE RESERVOIR, DIZZY.\n\nBUT ON THE BUS THERE WAS A NOTE: "TOMORROW THERE\'S A FAIR IN THE VILLAGE. BRING SOAP FOR THE DOG."\n\nHE GROWLED. NOBODY GIVES HIM A BATH.',
+  'THE PRINCIPAL FELL RIGHT ON HIS OWN RUBBER STAMP. THE VILLAGE IS PEACEFUL AGAIN, AND THE LADY AT THE CORNER STORE EVEN GAVE HIM A BONE.\n\nBUT THE SCHOOL BELL RANG FAR AWAY, IN THE MIDDLE OF THE BACKLANDS. THE LONGEST RECESS IN HISTORY WAS JUST BEGINNING...',
+  'THE COORDINATOR DROPPED HER CHALK. THE STUDENTS GOT BACK ON THE BUS SINGING FORRÓ, AND THE BACKLANDS WENT QUIET AGAIN.\n\nTHE DOG WENT HOME, LAY DOWN UNDER THE SHADE OF THE JUAZEIRO TREE AND TOOK THE MOST DESERVED NAP IN ALL OF CEARÁ.\n\nTHE END. WOOF!',
+];
+const HELP_PT = ['W A S D / SETAS  ANDAR E VIRAR', 'MOUSE  OLHAR (CLIQUE NA TELA)', 'CLIQUE OU CTRL  ATACAR', 'ESPAÇO OU E  ABRIR PORTA / SAÍDA', 'SHIFT  CORRER    1-7  ARMAS', 'TAB  MAPA   M  MÚSICA   ESC  MENU', '- E +  SENSIBILIDADE DA CÂMERA', '', 'ACHE AS CHAVES, ABRA AS PORTAS E', 'APERTE O BOTÃO DE SAÍDA PARA', 'PASSAR DE FASE.', 'NO CELULAR: CONTROLES NA TELA.'];
+const HELP_EN = ['W A S D / ARROWS  MOVE AND TURN', 'MOUSE  LOOK (CLICK THE SCREEN)', 'CLICK OR CTRL  ATTACK', 'SPACE OR E  OPEN DOOR / EXIT', 'SHIFT  RUN    1-7  WEAPONS', 'TAB  MAP   M  MUSIC   ESC  MENU', '- AND +  CAMERA SENSITIVITY', '', 'FIND THE KEYS, OPEN THE DOORS', 'AND PRESS THE EXIT SWITCH TO', 'FINISH THE LEVEL.', 'ON PHONES: ON-SCREEN CONTROLS.'];
+function tr(s) { if (LANG !== 'en' || s == null) return s; s = String(s); if (EN[s] !== undefined) return EN[s]; const m = s.match(/^(E\dM\d): (.*)$/); if (m) return m[1] + ': ' + tr(m[2]); return s; }
+function setLang(l) { LANG = l; try { localStorage.setItem('doog_lang', l); } catch (e) { } if (typeof TEX !== 'undefined' && TX.EXIT) { TEX[TX.EXIT] = texExit(29, false); TEX[TX.EXIT_ON] = texExit(29, true); } if (typeof VOICE !== 'undefined') VOICE = null; }
 
 // ---- textures.js ----
 // ===================== TEXTURAS (paredes, chão, teto, céu) =====================
@@ -327,7 +385,7 @@ function texPorta(seed, band) {
 function texExit(seed, on) {
   const t = texCaiada(seed + 1);
   t.rect(10, 5, 44, 16, rgb(96, 64, 36)); t.rect(12, 7, 40, 12, rgb(150, 110, 66));
-  drawText(t, 'SAÍDA', 17, 9, rgb(200, 30, 20));
+  const lab = (typeof LANG !== 'undefined' && LANG === 'en') ? 'EXIT' : 'SAÍDA'; drawText(t, lab, ((64 - textWidth(lab)) / 2) | 0, 9, rgb(200, 30, 20));
   t.rect(22, 26, 20, 22, rgb(70, 70, 76)); t.rect(24, 28, 16, 18, rgb(40, 40, 44));
   t.rect(31, 30, 2, 14, rgb(20, 20, 20));
   if (!on) { t.rect(30, 28, 4, 8, rgb(180, 30, 20)); t.ell(32, 28, 3, 3, rgb(230, 50, 40)); t.rect(25, 42, 3, 3, rgb(120, 20, 20)); }
@@ -816,7 +874,7 @@ function fxImg(name, f) {
   switch (name) {
     case 'boom': { img = new Img(40, 40); const r = 8 + f * 6; const cs = [rgb(255, 250, 200), rgb(255, 200, 60), rgb(240, 110, 30)];
       for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; img.ell(20 + Math.cos(a) * r * 0.6, 20 + Math.sin(a) * r * 0.6, r * 0.5, r * 0.5, cs[(i + f) % 3]); }
-      img.ell(20, 20, r * 0.55, r * 0.55, cs[f % 3]); if (f < 2) drawText(img, 'BUM', 11, 17, rgb(200, 30, 20)); break; }
+      img.ell(20, 20, r * 0.55, r * 0.55, cs[f % 3]); if (f < 2) drawText(img, 'BUM', 11, 17, rgb(200, 30, 20)); for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) { const dd = Math.hypot(x - 19.5, y - 19.5) + (hash2(x, y, f) % 4); if (dd > 19 || (f === 3 && dd > 12 && (hash2(x, y, 7) % 3 === 0))) img.d[y * 40 + x] = 0; } break; }
     case 'puff': img = new Img(12, 12); img.ell(6, 6, 2 + f * 2, 2 + f * 2, f ? rgb(200, 190, 170) : rgb(255, 255, 220)); if (f) img.ell(6, 6, f * 1.5, f * 1.5, 0); break;
     case 'estrela': img = new Img(7, 7); img.poly([[3.5, 0], [4.6, 2.6], [7, 2.8], [5.2, 4.4], [5.8, 7], [3.5, 5.6], [1.2, 7], [1.8, 4.4], [0, 2.8], [2.4, 2.6]], rgb(255, 230, 50)); break;
     case 'verde': img = new Img(40, 40); { const r = 6 + f * 6; img.ell(20, 20, r, r, rgb(140, 255, 110)); img.ell(20, 20, r - 3, r - 3, f > 1 ? 0 : rgb(230, 255, 200)); } break;
@@ -1163,7 +1221,11 @@ function placeItems(L, rooms, def, r) {
   for (const p of def.powerups) put(r.pick(nonStart), 'item', p);
   if (r() < 0.6) put(r.pick(nonStart), 'item', 'bornal');
   // botijões
-  for (let k = 0; k < Math.round(def.enemies / 6); k++) put(r.pick(nonStart), 'decor', 'botijao');
+  for (let k = 0; k < Math.round(def.enemies / 6); k++) {
+    const rm = r.pick(nonStart); if (rm.w < 3 || rm.h < 3) continue;
+    const c = r.pick(free(rm).filter(c => c.x > rm.x && c.y > rm.y && c.x < rm.x + rm.w - 1 && c.y < rm.y + rm.h - 1 && !nearOpening(rm, c.x, c.y, 2)));
+    if (c) { T.push({ kind: 'decor', t: 'botijao', x: c.x + 0.5, y: c.y + 0.5 }); L.block[idx(L, c.x, c.y)] = 1; }
+  }
 }
 
 function tryGen(def, seed) {
@@ -1583,9 +1645,9 @@ class Game {
     this.msg(L.def.id + ': ' + L.def.name);
     if (L.bossLevel) this.msg('DERRUBE O CHEFE PARA VENCER!');
   }
-  msg(t) { this.msgs.unshift({ t, life: 3.5 }); if (this.msgs.length > 3) this.msgs.length = 3; }
+  msg(t) { t = tr(t); this.msgs.unshift({ t, life: 3.5 }); if (this.msgs.length > 3) this.msgs.length = 3; }
   sound(name, x, y, vol) { if (typeof SFX === 'undefined') return; let v = vol || 1, pan = 0; if (x !== undefined) { const dx = x - this.p.x, dy = y - this.p.y; const d = Math.hypot(dx, dy); v *= Math.max(0, 1 - d / 22); if (v < 0.03) return; const ang = Math.atan2(dy, dx) - this.p.a; pan = Math.max(-1, Math.min(1, Math.sin(ang))); } SFX.play(name, v, pan); }
-  say(e) { if (typeof SPEAK === 'undefined' || this.time - this.lastSay < 2.5) return; this.lastSay = this.time; SPEAK(e.D.sight[Math.floor(Math.random() * e.D.sight.length)], e.D.pitch); }
+  say(e) { if (typeof SPEAK === 'undefined' || this.time - this.lastSay < 2.5) return; this.lastSay = this.time; const lines = LANG === 'en' && EN_SIGHT[e.type] ? EN_SIGHT[e.type] : e.D.sight; SPEAK(lines[Math.floor(Math.random() * lines.length)], e.D.pitch); }
 
   // ---------- mapa / colisão ----------
   cellBlocks(i, forEnemy) {
@@ -1893,6 +1955,10 @@ class Game {
     for (const e of this.enemies) { if (e.state === 'down') continue; const dx = e.x - p.x, dy = e.y - p.y; const d = Math.hypot(dx, dy); if (d > 18) continue; let da = Math.atan2(dy, dx) - p.a; da = Math.atan2(Math.sin(da), Math.cos(da)); if (Math.abs(da) > 0.8 || !this.los(p.x, p.y, e.x, e.y)) continue; let tot = 0; for (let k = 0; k < 15; k++) tot += rnd(1, 8); this.hurtEnemy(e, tot * 3, 'player'); this.addFx('verde', e.x, e.y, 0.2, 1); }
   }
   updateEnemy(e, dt) {
+    const ox = e.x, oy = e.y; this.updateEnemyInner(e, dt);
+    if (!isFinite(e.x) || !isFinite(e.y)) { e.x = isFinite(ox) ? ox : this.L.start.x; e.y = isFinite(oy) ? oy : this.L.start.y; }
+  }
+  updateEnemyInner(e, dt) {
     const p = this.p, L = this.L, D = e.D; e.animT += dt; e.flash = Math.max(0, e.flash - dt);
     const fast = this.skill.fast ? 1.6 : 1;
     if (e.state === 'down') { if (this.skill.respawn && !e.boss) { e.downT -= dt; if (e.downT <= 0 && !this.blockedAt(e.x, e.y, D.r, e)) { e.state = 'chase'; e.hp = D.hp; this.kills--; this.sound('rise', e.x, e.y); } } return; }
@@ -1934,7 +2000,7 @@ class Game {
     }
     // movimento
     let mx, my;
-    if (see && (dist < 4 || T !== p)) { mx = dx / dist; my = dy / dist; }
+    if (see && (dist < 4 || T !== p)) { const dd = dist || 1; mx = dx / dd; my = dy / dd; }
     else {
       const W = L.w; const ci = Math.floor(e.y) * W + Math.floor(e.x); let best = ci, bv = this.flow[ci];
       for (const j of [ci + 1, ci - 1, ci + W, ci - W]) if (this.flow[j] < bv) { bv = this.flow[j]; best = j; }
@@ -2087,8 +2153,8 @@ let VOICE = null;
 function SPEAK(text, pitch) {
   if (!SFX.voices || typeof speechSynthesis === 'undefined') return;
   try {
-    if (!VOICE) { const vs = speechSynthesis.getVoices(); VOICE = vs.find(v => /pt[-_]BR/i.test(v.lang)) || vs.find(v => /^pt/i.test(v.lang)) || null; }
-    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.toLowerCase()); u.lang = 'pt-BR'; if (VOICE) u.voice = VOICE;
+    if (!VOICE) { const vs = speechSynthesis.getVoices(); VOICE = LANG === 'en' ? (vs.find(v => /en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null) : (vs.find(v => /pt[-_]BR/i.test(v.lang)) || vs.find(v => /^pt/i.test(v.lang)) || null); }
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.toLowerCase()); u.lang = LANG === 'en' ? 'en-US' : 'pt-BR'; if (VOICE) u.voice = VOICE;
     u.pitch = Math.max(0, Math.min(2, pitch || 1)); u.rate = 1.2; u.volume = 0.7 * SFX.vol; speechSynthesis.speak(u);
   } catch (e) { }
 }
@@ -2112,24 +2178,24 @@ function bigNum(n, xr, y, col) { const s = String(Math.max(0, Math.floor(n))); d
 function drawHUD(G) {
   const p = G.p; const y0 = VIEWH; FB.blit(HUDBG, 0, y0);
   const w = WEAPONS[p.weapon];
-  if (w.ammo) bigNum(p.ammo[w.ammo], 44, y0 + 7); drawText(FB, 'MUNIÇÃO', 4, y0 + 23, CREAM);
-  bigNum(p.hp, 92, y0 + 7); drawText(FB, '%', 92, y0 + 13, RED); drawText(FB, 'SAÚDE', 61, y0 + 23, CREAM);
+  if (w.ammo) bigNum(p.ammo[w.ammo], 44, y0 + 7); drawText(FB, tr('MUNIÇÃO'), 4, y0 + 23, CREAM);
+  bigNum(p.hp, 92, y0 + 7); drawText(FB, '%', 92, y0 + 13, RED); drawText(FB, tr('SAÚDE'), LANG === 'en' ? 58 : 61, y0 + 23, CREAM);
   for (let s = 2; s <= 7; s++) { const wi = WEAPONS.findIndex(q => q.slot === s); const x = 108 + ((s - 2) % 3) * 12, y = y0 + 6 + Math.floor((s - 2) / 3) * 10; drawText(FB, String(s), x, y, p.has[wi] ? GOLD : rgb(110, 90, 70)); }
-  drawText(FB, 'ARMAS', 110, y0 + 23, CREAM);
+  drawText(FB, tr('ARMAS'), 110, y0 + 23, CREAM);
   // rosto
   const f = p.face; let key;
   if (p.dead) key = 'dead'; else if (p.god || p.pw.fitinha > 0) key = 'god';
   else { const lv = p.hp >= 80 ? 0 : p.hp >= 60 ? 1 : p.hp >= 40 ? 2 : p.hp >= 20 ? 3 : 4; let ex = 'n'; if (f.exprT > 0) ex = f.expr; else if (p.firing > 2) ex = 'mad'; key = lv + (f.look || 'c') + ex; }
   FB.blit(FACES[key] || FACES['0cn'], 148, y0 + 2);
-  bigNum(p.armor, 214, y0 + 7); drawText(FB, '%', 214, y0 + 13, RED); drawText(FB, 'ARMADURA', 179, y0 + 23, CREAM);
+  bigNum(p.armor, 214, y0 + 7); drawText(FB, '%', 214, y0 + 13, RED); drawText(FB, tr('ARMADURA'), LANG === 'en' ? 188 : 179, y0 + 23, CREAM);
   const kc = [null, rgb(40, 100, 240), rgb(250, 210, 30), rgb(230, 40, 30)];
   for (let k = 1; k <= 3; k++) { if (p.keys[k]) { FB.rect(235, y0 + 4 + (k - 1) * 8, 9, 6, kc[k]); FB.rect(237, y0 + 6 + (k - 1) * 8, 3, 2, DARK); } }
-  const am = ['racao', 'bolinhas', 'osso', 'fogos']; const nm = ['RAÇÃO', 'BOLAS', 'OSSOS', 'FOGOS'];
+  const am = ['racao', 'bolinhas', 'osso', 'fogos']; const nm = LANG === 'en' ? ['FOOD', 'BALLS', 'BONES', 'FIRE'] : ['RAÇÃO', 'BOLAS', 'OSSOS', 'FOGOS'];
   am.forEach((a, i) => { const y = y0 + 5 + i * 6; const max = AMMOMAX[a] * (p.bornal ? 2 : 1); drawSmall(nm[i], 252, y, CREAM); drawSmall(String(p.ammo[a]).padStart(3, ' ') + '/' + max, 282, y, GOLD); });
 }
 // fonte pequena 3x5 para números no HUD
 const SMALL = { '0': '111101101101111', '1': '010110010010111', '2': '111001111100111', '3': '111001111001111', '4': '101101111001001', '5': '111100111001111', '6': '111100111101111', '7': '111001010010010', '8': '111101111101111', '9': '111101111001111', '/': '001001010100100', ' ': '000000000000000',
-  R: '110101110101101', A: '010101111101101', 'Ç': '111100100111010', 'Ã': '110010101111101', O: '111101101101111', B: '110101110101110', L: '100100100100111', S: '111100111001111', 'S2': '', E: '111100110100111', F: '111100110100100', G: '111100101101111' };
+  R: '110101110101101', A: '010101111101101', 'Ç': '111100100111010', 'Ã': '110010101111101', O: '111101101101111', B: '110101110101110', L: '100100100100111', S: '111100111001111', 'S2': '', E: '111100110100111', F: '111100110100100', G: '111100101101111', D: '110101101101110', N: '101111111111101', I: '111010010010111', K: '101101110101101' };
 function drawSmall(s, x, y, c) { for (const ch of s) { const g = SMALL[ch] || SMALL[' ']; for (let i = 0; i < 15; i++) if (g[i] === '1') FB.px(x + (i % 3), y + ((i / 3) | 0), c); x += 4; } }
 
 function drawMessages(G) { G.msgs.slice(0, 2).forEach((m, i) => drawText(FB, m.t, 2, 2 + i * 9, CREAM, 1, DARK)); }
@@ -2149,7 +2215,7 @@ function drawAutomap(G) {
   const px = SW / 2, py = VIEWH / 2;
   for (let t = 0; t < 7; t++) FB.px(px + Math.cos(p.a) * t, py + Math.sin(p.a) * t, rgb(255, 255, 255));
   for (const s of [-1, 1]) for (let t = 0; t < 4; t++) FB.px(px + Math.cos(p.a + s * 2.5) * t, py + Math.sin(p.a + s * 2.5) * t, rgb(255, 255, 255));
-  drawText(FB, G.L.def.id + ': ' + G.L.def.name, 2, VIEWH - 9, CREAM, 1, DARK);
+  drawText(FB, G.L.def.id + ': ' + tr(G.L.def.name), 2, VIEWH - 9, CREAM, 1, DARK);
 }
 
 // ---------- telas ----------
@@ -2168,31 +2234,39 @@ function titleScreen(t) {
   FB.blit(SPR.mandacaru, 40, 92); FB.blit(SPR.mandacaru, 262, 100);
   FB.blit(SPR.dogBig, 104, 82);
   logo(10);
-  drawTextC(FB, 'O CÃO DO SERTÃO', 78, GOLD, 2, DARK);
-  if (Math.floor(t * 2) % 2) drawTextC(FB, 'APERTE ENTER', 188, CREAM, 1, DARK);
-  drawText(FB, 'UM JOGO DE KIRK', 2, 190, CREAM, 1, DARK);
+  drawTextC(FB, tr('O CÃO DO SERTÃO'), 78, GOLD, 2, DARK);
+  if (Math.floor(t * 2) % 2) drawTextC(FB, tr(isTouch() ? 'TOQUE PARA COMEÇAR' : 'APERTE ENTER'), 178, CREAM, 1, DARK);
+  drawText(FB, tr('UM JOGO DE KIRK'), 2, 190, CREAM, 1, DARK);
 }
 function menuScreen(title, items, sel, t, sub) {
   drawSkyBg(t * 4); groundBg(150); for (let i = 0; i < SW * SH; i++) FB.d[i] = mulC(FB.d[i], 0.45);
-  if (title === 'LOGO') logo(6); else drawTextC(FB, title, 10, GOLD, 2, DARK);
-  if (sub) drawTextC(FB, sub, 32, CREAM, 1, DARK);
-  const y0 = title === 'LOGO' ? 86 : 54;
-  items.forEach((it, i) => { const s = typeof it === 'string' ? it : it.label; const y = y0 + i * 21; drawText(FB, s, 70, y, i === sel ? GOLD : CREAM, 2, DARK); if (i === sel) FB.blit(SPR.items.osso, 44, y - 2 + Math.round(Math.sin(t * 8))); });
+  if (title === 'LOGO') logo(6); else drawTextC(FB, tr(title), 10, GOLD, 2, DARK);
+  if (sub) drawTextC(FB, tr(sub), 32, CREAM, 1, DARK);
+  const y0 = title === 'LOGO' ? (items.length > 4 ? 78 : 86) : (items.length > 6 ? 44 : 54); const sp = items.length > 6 ? 16 : 21; const sc = items.length > 6 ? 1 : 2;
+  items.forEach((it, i) => { const s = tr(typeof it === 'string' ? it : it.label); const y = y0 + i * sp; drawText(FB, s, 70, y, i === sel ? GOLD : CREAM, sc, DARK); if (i === sel) FB.blit(SPR.items.osso, 44, y - 2 + Math.round(Math.sin(t * 8))); });
 }
 function helpScreen(t) {
   drawSkyBg(t * 4); for (let i = 0; i < SW * SH; i++) FB.d[i] = mulC(FB.d[i], 0.35);
-  drawTextC(FB, 'COMO JOGAR', 6, GOLD, 2, DARK);
-  const L = ['W A S D / SETAS  ANDAR E VIRAR', 'MOUSE  OLHAR (CLIQUE NA TELA)', 'CLIQUE OU CTRL  ATACAR', 'ESPAÇO OU E  ABRIR PORTA / SAÍDA', 'SHIFT  CORRER    1-7  ARMAS', 'TAB  MAPA   M  MÚSICA   ESC  MENU', '', 'ACHE AS CHAVES, ABRA AS PORTAS E', 'APERTE O BOTÃO DE SAÍDA. NINGUÉM', 'SE MACHUCA: OS ESTUDANTES SÓ', 'FICAM TONTOS DE TANTO LATIDO!', '', 'APERTE ESC PARA VOLTAR'];
-  L.forEach((s, i) => drawText(FB, s, 12, 30 + i * 12, i >= 7 ? GOLD : CREAM, 1, DARK));
+  drawTextC(FB, tr('COMO JOGAR'), 6, GOLD, 2, DARK);
+  const L = (LANG === 'en' ? HELP_EN : HELP_PT).concat(['', tr(isTouch() ? 'VOLTAR' : 'APERTE ESC PARA VOLTAR')]);
+  L.forEach((s, i) => drawText(FB, s, 12, 28 + i * 11, i >= 7 ? GOLD : CREAM, 1, DARK));
+}
+function recScreen(t) {
+  drawSkyBg(t * 4); for (let i = 0; i < SW * SH; i++) FB.d[i] = mulC(FB.d[i], 0.35);
+  drawTextC(FB, tr('RECORDES'), 6, GOLD, 2, DARK); const R = loadRec();
+  drawText(FB, tr('FASE'), 8, 28, GREY, 1); drawText(FB, tr('TEMPO'), 140, 28, GREY, 1); drawText(FB, tr('DERR.'), 182, 28, GREY, 1); drawText(FB, tr('SEGR.'), 224, 28, GREY, 1);
+  LEVELS.forEach((d, i) => { const r = R[d.id]; const y = 40 + i * 12; const nm = (d.id + ' ' + tr(d.name)).slice(0, 20).padEnd(20, ' ');
+    drawText(FB, nm, 8, y, r ? CREAM : rgb(110, 90, 70), 1); if (r) { drawText(FB, fmtTime(r.time).padStart(6, ' '), 134, y, GOLD, 1); drawText(FB, (r.kills + '%').padStart(5, ' '), 182, y, RED, 1); drawText(FB, (r.secrets + '%').padStart(5, ' '), 224, y, RED, 1); } else drawText(FB, '---', 152, y, rgb(110, 90, 70), 1); });
+  drawTextC(FB, tr(isTouch() ? 'VOLTAR' : 'ESC PARA VOLTAR'), 190, CREAM, 1, DARK);
 }
 function fmtTime(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 function interScreen(R, t) {
   drawSkyBg(t * 4); groundBg(150); for (let i = 0; i < SW * SH; i++) FB.d[i] = mulC(FB.d[i], 0.5);
-  drawTextC(FB, R.name, 10, GOLD, 2, DARK); drawTextC(FB, 'CONCLUÍDO', 30, CREAM, 1, DARK);
+  drawTextC(FB, tr(R.name), 10, GOLD, 2, DARK); drawTextC(FB, tr('CONCLUÍDO'), 30, CREAM, 1, DARK);
   const rows = [['DERRUBADOS', R.kills + '%'], ['ITENS', R.items + '%'], ['SEGREDOS', R.secrets + '%'], ['TEMPO', fmtTime(R.time)], ['PAR', fmtTime(R.par)]];
-  rows.forEach(([a, b], i) => { if (t < 0.4 + i * 0.4) return; drawText(FB, a, 40, 52 + i * 18, CREAM, 2, DARK); drawText(FB, b, 280 - textWidth(b, 2), 52 + i * 18, RED, 2, DARK); });
-  if (R.next && t > 2.4) { drawTextC(FB, 'PRÓXIMO: ' + R.next, 150, GOLD, 1, DARK); }
-  if (t > 2.4 && Math.floor(t * 2) % 2) drawTextC(FB, 'APERTE ENTER', 186, CREAM, 1, DARK);
+  rows.forEach(([a, b], i) => { if (t < 0.4 + i * 0.4) return; drawText(FB, tr(a), 40, 52 + i * 18, CREAM, 2, DARK); drawText(FB, b, 280 - textWidth(b, 2), 52 + i * 18, RED, 2, DARK); });
+  if (R.next && t > 2.4) { drawTextC(FB, tr('PRÓXIMO') + ': ' + tr(R.next), 150, GOLD, 1, DARK); }
+  if (t > 2.4 && Math.floor(t * 2) % 2) drawTextC(FB, tr(isTouch() ? 'TOQUE PARA COMEÇAR' : 'APERTE ENTER'), 186, CREAM, 1, DARK);
 }
 const EPTEXT = [
   'TIÇÃO EXPULSOU A EXCURSÃO DO SÍTIO E OS ZELADORES-CHEFES FICARAM SENTADOS NA BEIRA DO AÇUDE, TONTOS.\n\nMAS NA CARROCERIA DO ÔNIBUS TINHA UM BILHETE: "AMANHÃ TEM FEIRA NA VILA. LEVEM SABÃO PRO CACHORRO."\n\nTIÇÃO ROSNOU. NINGUÉM DÁ BANHO NELE.',
@@ -2201,53 +2275,64 @@ const EPTEXT = [
 ];
 function textScreen(ep, t) {
   drawSkyBg(t * 4); groundBg(160); for (let i = 0; i < SW * SH; i++) FB.d[i] = mulC(FB.d[i], 0.4);
-  const lines = wrapText(EPTEXT[ep], 50); let shown = Math.floor(t * 30);
+  const lines = wrapText(LANG === 'en' ? EPTEXT_EN[ep] : EPTEXT[ep], 50); let shown = Math.floor(t * 30);
   lines.forEach((ln, i) => { if (shown <= 0) return; const s = ln.slice(0, shown); shown -= ln.length; drawText(FB, s, 10, 10 + i * 10, CREAM, 1, DARK); });
   if (ep === 2) FB.blit(SPR.dog, 132, 140);
-  if (t > 4 && Math.floor(t * 2) % 2) drawTextC(FB, 'APERTE ENTER', 190, GOLD, 1, DARK);
+  if (t > 4 && Math.floor(t * 2) % 2) drawTextC(FB, tr(isTouch() ? 'TOQUE PARA COMEÇAR' : 'APERTE ENTER'), 190, GOLD, 1, DARK);
 }
 
 // ---------- aplicação ----------
-const APP = { state: 'title', t: 0, G: null, sel: 0, ep: 0, skill: 2, inter: null, sens: 5, paused: false, keys: {}, mdx: 0, fireM: false, typed: '', prevFire: false, edge: {} };
-const MAINMENU = ['NOVO JOGO', 'OPÇÕES', 'COMO JOGAR'];
+const SENS_K = 0.00045; const SENS_MAX = 20;
+const APP = { state: 'title', t: 0, G: null, sel: 0, ep: 0, skill: 2, inter: null, sens: 6, turnK: 2.2, paused: false, keys: {}, mdx: 0, fireM: false, typed: '', prevFire: false, edge: {} };
+function loadSave() { try { return JSON.parse(localStorage.getItem('doog_save') || 'null'); } catch (e) { return null; } }
+function loadRec() { try { return JSON.parse(localStorage.getItem('doog_rec') || '{}') || {}; } catch (e) { return {}; } }
+function mainMenu() { return (loadSave() ? ['CONTINUAR'] : []).concat(['NOVO JOGO', 'RECORDES', 'OPÇÕES', 'COMO JOGAR']); }
 const PAUSEMENU = ['CONTINUAR', 'NOVO JOGO', 'OPÇÕES', 'COMO JOGAR', 'SAIR PRO TÍTULO'];
-function optItems() { return ['MÚSICA: ' + (SFX.music ? 'SIM' : 'NÃO'), 'SONS: ' + (SFX.on ? 'SIM' : 'NÃO'), 'VOZES: ' + (SFX.voices ? 'SIM' : 'NÃO'), 'MOUSE: ' + APP.sens, 'TELA CHEIA', 'VOLTAR']; }
+function optItems() { const yn = b => tr(b ? 'SIM' : 'NÃO'); return [tr('MÚSICA') + ': ' + yn(SFX.music), tr('SONS') + ': ' + yn(SFX.on), tr('VOZES') + ': ' + yn(SFX.voices), tr('CÂMERA') + ': ' + APP.sens + '  < >', tr('IDIOMA') + ': ' + (LANG === 'en' ? 'ENGLISH' : 'PORTUGUÊS'), tr('CONTROLES DE TOQUE') + ': ' + (TOUCH.mode === 'auto' ? tr('AUTO') : tr(TOUCH.mode === 'on' ? 'SIM' : 'NÃO')), tr('TELA CHEIA'), 'ROBÔ DE TESTE', tr('VOLTAR')]; }
 function go(state) { APP.state = state; APP.t = 0; APP.sel = 0; }
 function startLevel(n, player) {
   APP.G = new Game(n, APP.skill, player); go('play'); SFX.startMusic(LEVELS[n].music);
+  try { const p = APP.G.p; localStorage.setItem('doog_save', JSON.stringify({ n, skill: APP.skill, when: Date.now(), player: { hp: p.hp, armor: p.armor, armorT: p.armorT, bornal: p.bornal, weapon: p.weapon, ammo: p.ammo, has: p.has } })); } catch (e) { }
 }
 function finishLevel() {
   const G = APP.G; const def = G.L.def; const epL = EPISODES[def.ep].levels; const pos = epL.indexOf(G.n);
   const pct = (a, b) => b ? Math.round(100 * a / b) : 100;
   APP.inter = { name: def.name, kills: pct(G.kills, G.totalKills), items: pct(G.itemsGot, G.totalItems), secrets: pct(G.secretsGot, G.totalSecrets), time: G.levelTime, par: def.par, nextN: pos < epL.length - 1 ? epL[pos + 1] : -1, player: carryPlayer(G.p), ep: def.ep };
   APP.inter.next = APP.inter.nextN >= 0 ? LEVELS[APP.inter.nextN].name : null;
+  try { const R = loadRec(); const o = R[def.id] || {}; const I = APP.inter; R[def.id] = { done: true, kills: Math.max(o.kills || 0, I.kills), items: Math.max(o.items || 0, I.items), secrets: Math.max(o.secrets || 0, I.secrets), time: Math.min(o.time || 1e9, Math.round(I.time)), vezes: (o.vezes || 0) + 1 }; localStorage.setItem('doog_rec', JSON.stringify(R));
+    if (I.nextN >= 0) { const p = I.player; localStorage.setItem('doog_save', JSON.stringify({ n: I.nextN, skill: APP.skill, when: Date.now(), player: { hp: p.hp, armor: p.armor, armorT: p.armorT, bornal: p.bornal, weapon: p.weapon, ammo: p.ammo, has: p.has } })); }
+    else if (def.ep < 2) localStorage.setItem('doog_save', JSON.stringify({ n: EPISODES[def.ep + 1].levels[0], skill: APP.skill, when: Date.now(), player: null })); else localStorage.removeItem('doog_save'); } catch (e) { }
   go('inter'); SFX.startMusic(99);
 }
 function menuInput(k) {
   const st = APP.state;
-  const list = st === 'menu' ? MAINMENU : st === 'pause' ? PAUSEMENU : st === 'episode' ? EPISODES.map(e => e.name) : st === 'skill' ? SKILLS.map(s => s.name) : st === 'options' ? optItems() : null;
+  const list = st === 'menu' ? mainMenu() : st === 'pause' ? PAUSEMENU : st === 'episode' ? EPISODES.map(e => e.name) : st === 'skill' ? SKILLS.map(s => s.name) : st === 'options' ? optItems() : null;
   if (!list) return;
   if (k === 'ArrowUp' || k === 'KeyW') { APP.sel = (APP.sel + list.length - 1) % list.length; SFX.play('menu'); }
   if (k === 'ArrowDown' || k === 'KeyS') { APP.sel = (APP.sel + 1) % list.length; SFX.play('menu'); }
   if (k === 'Escape') { SFX.play('menu'); if (st === 'pause') go('play'); else if (st === 'menu') go('title'); else if (st === 'options' && APP.from === 'pause') { go('pause'); } else if (st === 'skill') { go('episode'); APP.sel = APP.ep; } else go(APP.G ? 'pause' : 'menu'); return; }
-  if (k === 'ArrowLeft' || k === 'ArrowRight') { if (st === 'options' && APP.sel === 3) { APP.sens = Math.max(1, Math.min(10, APP.sens + (k === 'ArrowLeft' ? -1 : 1))); saveOpts(); } return; }
+  if (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'KeyA' || k === 'KeyD') { if (st === 'options' && APP.sel === 4) { setLang(LANG === 'en' ? 'pt' : 'en'); SFX.play('menu'); return; }
+    if (st === 'options' && APP.sel === 3) { APP.sens = Math.max(1, Math.min(SENS_MAX, APP.sens + (k === 'ArrowLeft' || k === 'KeyA' ? -1 : 1))); APP.turnK = 1.2 + APP.sens * 0.17; saveOpts(); SFX.play('menu'); } return; }
   if (k !== 'Enter' && k !== 'Space') return;
   SFX.play('menuok'); const s = APP.sel;
   if (st === 'menu' || st === 'pause') {
     const it = list[s];
-    if (it === 'CONTINUAR') go('play'); else if (it === 'NOVO JOGO') go('episode'); else if (it === 'OPÇÕES') { APP.from = st; go('options'); } else if (it === 'COMO JOGAR') { APP.from = st; go('help'); } else if (it === 'SAIR PRO TÍTULO') { APP.G = null; go('title'); SFX.startMusic(99); }
+    if (it === 'CONTINUAR' && st === 'menu') { const sv = loadSave(); if (sv) { APP.skill = sv.skill; APP.ep = LEVELS[sv.n].ep; startLevel(sv.n, sv.player ? Object.assign(newPlayer(), sv.player) : null); } } else if (it === 'CONTINUAR') go('play'); else if (it === 'RECORDES') go('rec'); else if (it === 'NOVO JOGO') go('episode'); else if (it === 'OPÇÕES') { APP.from = st; go('options'); } else if (it === 'COMO JOGAR') { APP.from = st; go('help'); } else if (it === 'SAIR PRO TÍTULO') { APP.G = null; go('title'); SFX.startMusic(99); }
   } else if (st === 'episode') { APP.ep = s; go('skill'); APP.sel = 2; }
   else if (st === 'skill') { APP.skill = s; startLevel(EPISODES[APP.ep].levels[0]); }
   else if (st === 'options') {
     if (s === 0) { SFX.music = !SFX.music; if (SFX.music) { const tr = SFX.track; SFX.stopMusic(); SFX.startMusic(tr < 0 ? 99 : tr); } }
-    if (s === 1) SFX.on = !SFX.on; if (s === 2) SFX.voices = !SFX.voices; if (s === 3) APP.sens = APP.sens % 10 + 1;
-    if (s === 4) { try { const el = document.documentElement; if (!document.fullscreenElement) el.requestFullscreen(); else document.exitFullscreen(); } catch (e) { } }
-    if (s === 5) go(APP.from === 'pause' ? 'pause' : 'menu');
+    if (s === 1) SFX.on = !SFX.on; if (s === 2) SFX.voices = !SFX.voices; if (s === 3) { APP.sens = APP.sens % SENS_MAX + 1; APP.turnK = 1.2 + APP.sens * 0.17; }
+    if (s === 4) setLang(LANG === 'en' ? 'pt' : 'en');
+    if (s === 5) { TOUCH.mode = TOUCH.mode === 'auto' ? 'on' : TOUCH.mode === 'on' ? 'off' : 'auto'; try { localStorage.setItem('doog_touch', TOUCH.mode); } catch (e) { } }
+    if (s === 6) toggleFull();
+    if (s === 7) { try { location.hash = 'robo'; location.reload(); } catch (e) { } }
+    if (s === 8) go(APP.from === 'pause' ? 'pause' : 'menu');
     saveOpts();
   }
 }
-function saveOpts() { try { localStorage.setItem('doog_opts', JSON.stringify({ m: SFX.music, s: SFX.on, v: SFX.voices, sens: APP.sens })); } catch (e) { } }
-function loadOpts() { try { const o = JSON.parse(localStorage.getItem('doog_opts') || 'null'); if (o) { SFX.music = o.m; SFX.on = o.s; SFX.voices = o.v; APP.sens = o.sens || 5; } } catch (e) { } }
+function saveOpts() { try { localStorage.setItem('doog_opts', JSON.stringify({ m: SFX.music, s: SFX.on, v: SFX.voices, sens2: APP.sens })); } catch (e) { } }
+function loadOpts() { try { const o = JSON.parse(localStorage.getItem('doog_opts') || 'null'); if (o) { SFX.music = o.m; SFX.on = o.s; SFX.voices = o.v; APP.sens = o.sens2 || 6; APP.turnK = 1.2 + APP.sens * 0.17; } } catch (e) { } }
 
 function cheat(ch) {
   APP.typed = (APP.typed + ch.toLowerCase()).slice(-12); const G = APP.G; if (!G) return; const t = APP.typed;
@@ -2258,9 +2343,10 @@ function cheat(ch) {
 }
 
 function frame(dt) {
-  APP.t += dt; const st = APP.state;
+  APP.t += dt; const st = APP.state; updateTouchUI();
   if (st === 'title') titleScreen(APP.t);
-  else if (st === 'menu') menuScreen('LOGO', MAINMENU, APP.sel, APP.t);
+  else if (st === 'menu') menuScreen('LOGO', mainMenu(), APP.sel, APP.t);
+  else if (st === 'rec') recScreen(APP.t);
   else if (st === 'episode') menuScreen('ESCOLHA O EPISÓDIO', EPISODES.map(e => e.name), APP.sel, APP.t, EPISODES[APP.sel] && EPISODES[APP.sel].desc);
   else if (st === 'skill') menuScreen('DIFICULDADE', SKILLS.map(s => s.name), APP.sel, APP.t);
   else if (st === 'options') menuScreen('OPÇÕES', optItems(), APP.sel, APP.t);
@@ -2270,18 +2356,18 @@ function frame(dt) {
   else if (st === 'play' || st === 'pause') {
     const G = APP.G;
     if (st === 'play') {
-      const K = APP.keys; const sens = APP.sens * 0.0011;
-      const inp = { fwd: (K.KeyW || K.ArrowUp ? 1 : 0) - (K.KeyS || K.ArrowDown ? 1 : 0), strafe: (K.KeyD ? 1 : 0) - (K.KeyA ? 1 : 0) + (K.AltLeft && K.ArrowRight ? 1 : 0) - (K.AltLeft && K.ArrowLeft ? 1 : 0),
-        turn: (APP.mdx * sens) / Math.max(dt, 0.001) + ((K.ArrowRight && !K.AltLeft ? 1 : 0) - (K.ArrowLeft && !K.AltLeft ? 1 : 0)) * (K.ShiftLeft || K.ShiftRight ? 3.6 : 2.6),
-        run: K.ShiftLeft || K.ShiftRight, fire: APP.fireM || K.ControlLeft || K.ControlRight || K.KeyF, use: APP.edge.use, slot: APP.edge.slot || 0, next: APP.edge.next || 0 };
+      const K = APP.keys; const sens = APP.sens * SENS_K;
+      const inp = { fwd: (K.KeyW || K.ArrowUp ? 1 : 0) - (K.KeyS || K.ArrowDown ? 1 : 0) + TOUCH.fwd, strafe: TOUCH.strafe + (K.KeyD ? 1 : 0) - (K.KeyA ? 1 : 0) + (K.AltLeft && K.ArrowRight ? 1 : 0) - (K.AltLeft && K.ArrowLeft ? 1 : 0),
+        turn: (APP.mdx * sens) / Math.max(dt, 0.001) + ((K.ArrowRight && !K.AltLeft ? 1 : 0) - (K.ArrowLeft && !K.AltLeft ? 1 : 0)) * APP.turnK * (K.ShiftLeft || K.ShiftRight ? 1.4 : 1),
+        run: K.ShiftLeft || K.ShiftRight || TOUCH.run, fire: TOUCH.fire || APP.fireM || K.ControlLeft || K.ControlRight || K.KeyF, use: APP.edge.use, slot: APP.edge.slot || 0, next: APP.edge.next || 0 };
       APP.mdx = 0; APP.edge = {};
       G.update(dt, inp);
       if (G.done && G.doneT <= 0) { finishLevel(); return; }
     }
     if (G.automap) drawAutomap(G); else { renderWorld(G); }
     drawMessages(G); drawHUD(G);
-    if (G.p.dead && G.p.deadT > 1.2) { drawTextC(FB, 'VOCÊ FOI PEGO!', 60, RED, 2, DARK); if (Math.floor(APP.t * 2) % 2) drawTextC(FB, 'APERTE ESPAÇO PARA TENTAR DE NOVO', 84, CREAM, 1, DARK); }
-    if (st === 'pause') { for (let i = 0; i < SW * VIEWH; i++) FB.d[i] = mulC(FB.d[i], 0.4); PAUSEMENU.forEach((s, i) => { drawText(FB, s, 80, 34 + i * 20, i === APP.sel ? GOLD : CREAM, 2, DARK); if (i === APP.sel) FB.blit(SPR.items.osso, 54, 32 + i * 20); }); }
+    if (G.p.dead && G.p.deadT > 1.2) { drawTextC(FB, tr('VOCÊ FOI PEGO!'), 60, RED, 2, DARK); if (Math.floor(APP.t * 2) % 2) drawTextC(FB, tr(isTouch() ? 'TOQUE PARA TENTAR DE NOVO' : 'APERTE ESPAÇO PARA TENTAR DE NOVO'), 84, CREAM, 1, DARK); }
+    if (st === 'pause') { for (let i = 0; i < SW * VIEWH; i++) FB.d[i] = mulC(FB.d[i], 0.4); PAUSEMENU.forEach((s, i) => { drawText(FB, tr(s), 80, 34 + i * 20, i === APP.sel ? GOLD : CREAM, 2, DARK); if (i === APP.sel) FB.blit(SPR.items.osso, 54, 32 + i * 20); }); }
   }
 }
 function keyDown(e) {
@@ -2291,6 +2377,7 @@ function keyDown(e) {
   const st = APP.state;
   if (st === 'title') { if (k === 'Enter' || k === 'Space') { SFX.play('menuok'); go('menu'); } return; }
   if (st === 'help') { if (k === 'Escape' || k === 'Enter') go(APP.from === 'pause' ? 'pause' : 'menu'); return; }
+  if (st === 'rec') { if (k === 'Escape' || k === 'Enter') go('menu'); return; }
   if (st === 'inter') { if ((k === 'Enter' || k === 'Space') && APP.t > 1) { if (APP.t < 2.4) { APP.t = 2.4; return; } const I = APP.inter; if (I.nextN >= 0) startLevel(I.nextN, I.player); else { APP.ep = I.ep; go('text'); } } return; }
   if (st === 'text') { if ((k === 'Enter' || k === 'Space') && APP.t > 1.5) { if (APP.ep < 2) { APP.ep++; startLevel(EPISODES[APP.ep].levels[0]); } else { APP.G = null; go('title'); } } return; }
   if (st === 'play') {
@@ -2300,12 +2387,89 @@ function keyDown(e) {
     if (k === 'Space' || k === 'KeyE') APP.edge.use = true;
     if (k.startsWith('Digit')) { const n = +k.slice(5); if (n >= 1 && n <= 7) APP.edge.slot = n; }
     if (k === 'Tab') G.automap = !G.automap;
+    if (k === 'Minus' || k === 'NumpadSubtract' || k === 'Equal' || k === 'NumpadAdd') { APP.sens = Math.max(1, Math.min(SENS_MAX, APP.sens + (k === 'Minus' || k === 'NumpadSubtract' ? -1 : 1))); APP.turnK = 1.2 + APP.sens * 0.17; G.msg(tr('SENSIBILIDADE DA CÂMERA') + ': ' + APP.sens + ' (' + tr('- E + PARA AJUSTAR') + ')'); saveOpts(); }
     if (k === 'KeyM') { SFX.music = !SFX.music; G.msg(SFX.music ? 'MÚSICA LIGADA' : 'MÚSICA DESLIGADA'); if (SFX.music) { const tr = SFX.track; SFX.stopMusic(); SFX.startMusic(tr < 0 ? LEVELS[G.n].music : tr); } saveOpts(); }
     if (e.key && e.key.length === 1) cheat(e.key);
     return;
   }
   menuInput(k);
 }
+
+// ---------- celular: controles de toque ----------
+const TOUCH = { mode: 'auto', fwd: 0, strafe: 0, run: false, fire: false, joyId: null, lookId: null, jx: 0, jy: 0, lx: 0, el: null, shown: null };
+try { TOUCH.mode = localStorage.getItem('doog_touch') || 'auto'; } catch (e) { }
+function isTouch() { if (typeof window === 'undefined') return false; return TOUCH.mode === 'on' || (TOUCH.mode === 'auto' && (('ontouchstart' in window) || navigator.maxTouchPoints > 0)); }
+function toggleFull() { try { const el = document.documentElement; if (!document.fullscreenElement) { const f = el.requestFullscreen || el.webkitRequestFullscreen; if (f) { const r = f.call(el); if (r && r.catch) r.catch(() => { }); } if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => { }); } else { const r = document.exitFullscreen(); if (r && r.catch) r.catch(() => { }); } } catch (e) { } }
+function fakeKey(code) { keyDown({ code, key: code === 'Space' ? ' ' : code, preventDefault() { } }); setTimeout(() => { APP.keys[code] = false; }, 60); }
+function menuTap(cx, cy) {
+  const st = APP.state;
+  if (st === 'title') { fakeKey('Enter'); return; }
+  if (st === 'help' || st === 'rec') { fakeKey('Escape'); return; }
+  if (st === 'inter' || st === 'text') { fakeKey('Enter'); return; }
+  if (st === 'play') { const G = APP.G; if (G && G.p.dead) fakeKey('Space'); return; }
+  let list, y0, sp;
+  if (st === 'pause') { list = PAUSEMENU; y0 = 34; sp = 20; }
+  else { list = st === 'menu' ? mainMenu() : st === 'episode' ? EPISODES : st === 'skill' ? SKILLS : st === 'options' ? optItems() : null; if (!list) return; const logoT = st === 'menu'; y0 = logoT ? (list.length > 4 ? 78 : 86) : (list.length > 6 ? 44 : 54); sp = list.length > 6 ? 16 : 21; }
+  for (let i = 0; i < list.length; i++) { const y = y0 + i * sp; if (cy >= y - 4 && cy < y + sp - 3) { APP.sel = i; fakeKey('Enter'); return; } }
+}
+function setupTouch(cv) {
+  const css = document.createElement('style');
+  css.textContent = `#tc{position:fixed;inset:0;z-index:5;touch-action:none;user-select:none;-webkit-user-select:none;display:none}
+#tc .b{position:absolute;border-radius:50%;background:rgba(40,24,14,.55);border:2px solid rgba(250,210,60,.8);color:#fad23c;font:bold 13px monospace;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+#tc .b.on{background:rgba(250,210,60,.45);color:#1a0e06}
+#tc .jb{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(240,226,196,.5);background:rgba(0,0,0,.18);display:none;pointer-events:none}
+#tc .jk{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(250,210,60,.55);display:none;pointer-events:none}
+#tback{position:fixed;left:10px;top:10px;z-index:6;width:46px;height:46px;border-radius:50%;background:rgba(40,24,14,.6);border:2px solid rgba(250,210,60,.8);color:#fad23c;font:bold 20px monospace;display:none;align-items:center;justify-content:center;touch-action:none}`;
+  document.head.appendChild(css);
+  const tc = document.createElement('div'); tc.id = 'tc';
+  tc.innerHTML = `<div class="jb"></div><div class="jk"></div>
+    <div class="b" data-a="fire" style="right:18px;bottom:22px;width:92px;height:92px;font-size:15px">AU!</div>
+    <div class="b" data-a="use" style="right:122px;bottom:30px;width:64px;height:64px">ABRIR</div>
+    <div class="b" data-a="next" style="right:30px;bottom:128px;width:58px;height:58px">ARMA</div>
+    <div class="b" data-a="map" style="right:12px;top:12px;width:48px;height:48px">MAPA</div>
+    <div class="b" data-a="menu" style="left:12px;top:12px;width:48px;height:48px">II</div>`;
+  document.body.appendChild(tc); TOUCH.el = tc;
+  const back = document.createElement('div'); back.id = 'tback'; back.textContent = '<'; document.body.appendChild(back);
+  back.addEventListener('pointerdown', e => { e.preventDefault(); SFX.init(); SFX.resume(); fakeKey('Escape'); });
+  const jb = tc.querySelector('.jb'), jk = tc.querySelector('.jk');
+  const labels = () => { const en = LANG === 'en'; tc.querySelector('[data-a=use]').textContent = en ? 'OPEN' : 'ABRIR'; tc.querySelector('[data-a=next]').textContent = en ? 'WEAPON' : 'ARMA'; tc.querySelector('[data-a=map]').textContent = en ? 'MAP' : 'MAPA'; tc.querySelector('[data-a=fire]').textContent = en ? 'WOOF!' : 'AU!'; };
+  TOUCH.labels = labels; labels();
+  tc.addEventListener('pointerdown', e => {
+    e.preventDefault(); SFX.init(); SFX.resume();
+    const b = e.target.closest('.b');
+    if (b) { const a = b.dataset.a; b.classList.add('on'); b.setPointerCapture(e.pointerId);
+      if (a === 'fire') TOUCH.fire = true; else if (a === 'use') APP.edge.use = true; else if (a === 'next') APP.edge.next = 1; else if (a === 'map' && APP.G) APP.G.automap = !APP.G.automap; else if (a === 'menu') fakeKey('Escape');
+      return; }
+    if (APP.G && APP.G.p.dead) { fakeKey('Space'); return; }
+    if (e.clientX < innerWidth * 0.45 && TOUCH.joyId === null) { TOUCH.joyId = e.pointerId; TOUCH.jx = e.clientX; TOUCH.jy = e.clientY; jb.style.left = jk.style.left = e.clientX + 'px'; jb.style.top = jk.style.top = e.clientY + 'px'; jb.style.display = jk.style.display = 'block'; }
+    else if (TOUCH.lookId === null) { TOUCH.lookId = e.pointerId; TOUCH.lx = e.clientX; }
+    tc.setPointerCapture(e.pointerId);
+  });
+  tc.addEventListener('pointermove', e => {
+    if (e.pointerId === TOUCH.joyId) { let dx = e.clientX - TOUCH.jx, dy = e.clientY - TOUCH.jy; const m = Math.hypot(dx, dy), R = 55; if (m > R) { dx *= R / m; dy *= R / m; } jk.style.left = (TOUCH.jx + dx) + 'px'; jk.style.top = (TOUCH.jy + dy) + 'px'; TOUCH.strafe = Math.abs(dx) > 8 ? dx / R : 0; TOUCH.fwd = Math.abs(dy) > 8 ? -dy / R : 0; TOUCH.run = m > R * 0.92; }
+    else if (e.pointerId === TOUCH.lookId) { APP.mdx += (e.clientX - TOUCH.lx) * 2.0; TOUCH.lx = e.clientX; }
+  });
+  const end = e => {
+    const b = e.target.closest && e.target.closest('.b'); if (b) { b.classList.remove('on'); if (b.dataset.a === 'fire') TOUCH.fire = false; }
+    if (e.pointerId === TOUCH.joyId) { TOUCH.joyId = null; TOUCH.fwd = TOUCH.strafe = 0; TOUCH.run = false; jb.style.display = jk.style.display = 'none'; }
+    if (e.pointerId === TOUCH.lookId) TOUCH.lookId = null;
+  };
+  tc.addEventListener('pointerup', end); tc.addEventListener('pointercancel', end);
+  // toques nos menus (fora do jogo)
+  cv.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' || APP.state === 'play') return; e.preventDefault(); SFX.init(); SFX.resume();
+    if (!TOUCH.full && isTouch() && APP.state === 'title') { TOUCH.full = true; toggleFull(); }
+    const r = cv.getBoundingClientRect(); menuTap((e.clientX - r.left) / r.width * SW, (e.clientY - r.top) / r.height * SH);
+  });
+}
+function updateTouchUI() {
+  if (!TOUCH.el) return; const want = isTouch() ? (APP.state === 'play' ? 'play' : 'menu') : 'none';
+  if (want === TOUCH.shown) return; TOUCH.shown = want; TOUCH.el.style.display = want === 'play' ? 'block' : 'none';
+  document.getElementById('tback').style.display = want === 'menu' && !['title', 'menu', 'inter', 'text'].includes(APP.state) ? 'flex' : 'none';
+  if (want !== 'play') { TOUCH.fire = false; TOUCH.fwd = TOUCH.strafe = 0; TOUCH.joyId = TOUCH.lookId = null; }
+  if (TOUCH.labels) TOUCH.labels();
+}
+
 function boot() {
   buildTextures(); buildSprites(); HUDBG = mkHudBg(); loadOpts();
   const cv = document.getElementById('tela'); const ctx = cv.getContext('2d'); const id = ctx.createImageData(SW, SH); const buf32 = new Uint32Array(id.data.buffer);
@@ -2313,6 +2477,7 @@ function boot() {
   window.addEventListener('resize', fit); fit();
   window.addEventListener('keydown', keyDown); window.addEventListener('keyup', e => { APP.keys[e.code] = false; });
   window.addEventListener('blur', () => { APP.keys = {}; APP.fireM = false; });
+  setupTouch(cv);
   cv.addEventListener('mousedown', e => { SFX.init(); SFX.resume(); if (APP.state === 'play') { if (document.pointerLockElement !== cv) cv.requestPointerLock && cv.requestPointerLock(); if (e.button === 0) APP.fireM = true; if (e.button === 2) APP.edge.use = true; } else if (APP.state === 'title') { go('menu'); } });
   window.addEventListener('mouseup', e => { if (e.button === 0) APP.fireM = false; });
   cv.addEventListener('contextmenu', e => e.preventDefault());
@@ -2325,6 +2490,331 @@ function boot() {
 }
 
 boot();
+</script>
+<script>
+if (/robo/i.test(location.hash + location.search)) {
+// ==UserScript==
+// @name         DOOG Robô Testador
+// @namespace    doog-robo
+// @version      1.0
+// @description  Joga o DOOG: O Cão do Sertão do começo ao fim sozinho e gera um relatório de erros.
+// @match        *://*.github.io/*
+// @match        file:///*
+// @match        http://localhost/*
+// @match        http://127.0.0.1/*
+// @run-at       document-idle
+// @grant        none
+// ==/UserScript==
+
+(function () {
+  'use strict';
+  const main = function () {
+    if (!document.getElementById('tela')) return;
+    let tries = 0;
+    const wait = setInterval(() => {
+      tries++;
+      if (typeof APP !== 'undefined' && typeof Game !== 'undefined' && typeof frame === 'function') { clearInterval(wait); start(); }
+      else if (tries > 100) clearInterval(wait);
+    }, 100);
+
+    function start() {
+      if (window.DOOG_ROBO) return;
+      // ---------------- estado do robô ----------------
+      const R = {
+        on: false, turbo: 2, god: true, skill: 2, startEp: 0, t0: 0, realT0: 0,
+        log: [], errors: {}, shots: [], levels: [], cur: null, lastG: null, finished: false,
+        path: null, pathT: 0, goal: null, goalKey: '', blockedGoals: {}, stuck: { t: 0, x: 0, y: 0, acc: 0, total: 0, wig: 0, wx: 0, wy: 0 },
+        useT: 0, menuT: 0, lastCheck: 0, frames: 0, fpsAcc: 0, fpsN: 0, lastRaf: performance.now(), wpnT: 0,
+      };
+      window.DOOG_ROBO = R;
+      const now = () => ((performance.now() - R.realT0) / 1000).toFixed(1) + 's';
+      const ev = (tipo, msg, extra) => { R.log.push({ t: now(), fase: R.cur ? R.cur.id : '-', tipo, msg, ...(extra || {}) }); if (R.log.length > 600) R.log.shift(); render(); };
+      const err = (tipo, msg, stack) => {
+        const k = tipo + '|' + msg; if (!R.errors[k]) R.errors[k] = { tipo, msg, stack: stack || '', vezes: 0, primeira: now(), fase: R.cur ? R.cur.id : '-' };
+        R.errors[k].vezes++; if (R.errors[k].vezes === 1) { ev('ERRO', tipo + ': ' + msg); snap(tipo + ': ' + msg); }
+      };
+      const snap = (why) => { if (R.shots.length >= 6) return; try { R.shots.push({ t: now(), motivo: why, img: document.getElementById('tela').toDataURL('image/jpeg', 0.6) }); } catch (e) { } };
+
+      // ---------------- captura de erros ----------------
+      window.addEventListener('error', e => err('EXCEÇÃO', e.message || String(e), e.error && e.error.stack));
+      window.addEventListener('unhandledrejection', e => err('PROMESSA', String(e.reason), e.reason && e.reason.stack));
+      const ce = console.error.bind(console);
+      console.error = function (...a) { try { const x = a[0]; err('CONSOLE', x && x.message ? x.message : a.map(String).join(' '), x && x.stack); } catch (e) { } ce(...a); };
+
+      // ---------------- teclado simulado ----------------
+      const press = (code) => { const k = code === 'Space' ? ' ' : code === 'Enter' ? 'Enter' : code; window.dispatchEvent(new KeyboardEvent('keydown', { code, key: k, bubbles: true })); window.dispatchEvent(new KeyboardEvent('keyup', { code, key: k, bubbles: true })); };
+      const release = () => { for (const k of ['KeyW', 'KeyS', 'KeyA', 'KeyD', 'ShiftLeft']) APP.keys[k] = false; APP.fireM = false; };
+
+      // ---------------- mapa / caminhos ----------------
+      const idx = (L, x, y) => y * L.w + x;
+      function passable(G, i) {
+        const L = G.L; if (i < 0 || i >= L.w * L.h || L.solid[i] || L.block[i]) return false;
+        const d = L.door[i]; if (d >= 0) { const D = L.doors[d]; if (D.key && !G.p.keys[D.key]) return false; if (D.secret && D.open < 0.9) return false; }
+        return true;
+      }
+      function bfs(G, goalFn, maxN) {
+        const L = G.L, W = L.w; const s = idx(L, Math.floor(G.p.x), Math.floor(G.p.y));
+        const prev = new Int32Array(L.w * L.h).fill(-2); prev[s] = -1; const q = [s]; let h = 0;
+        while (h < q.length) {
+          const c = q[h++]; if (goalFn(c) && c !== s) { const p = []; let k = c; while (k >= 0) { p.push(k); k = prev[k]; } return p.reverse(); }
+          if (q.length > (maxN || 1e9)) break;
+          for (const j of [c + 1, c - 1, c + W, c - W]) { if (prev[j] !== -2 || !passable(G, j)) continue; if (L.hazard[j] && G.p.pw.bota <= 0 && !goalFn(j) && Math.random() < 0) continue; prev[j] = c; q.push(j); }
+        }
+        if (goalFn(s)) return [s];
+        return null;
+      }
+      function chooseGoal(G) {
+        const L = G.L, p = G.p; const cell = it => idx(L, Math.floor(it.x), Math.floor(it.y));
+        const bad = k => (R.blockedGoals[k] || 0) > G.time;
+        // 1) chaves que faltam
+        const keys = G.items.filter(it => !it.taken && it.t.startsWith('chave')).map(it => ({ k: 'item' + cell(it), cells: new Set([cell(it)]), label: 'pegar ' + it.t }));
+        // 2) saúde quando fraco / munição quando acabando
+        const extra = [];
+        if (p.hp < 45) extra.push(...G.items.filter(it => !it.taken && ['marmita', 'petisco', 'cuscuz', 'baiao'].includes(it.t)).map(it => ({ k: 'item' + cell(it), cells: new Set([cell(it)]), label: 'curar com ' + it.t, near: 14 })));
+        const totalAmmo = p.ammo.racao + p.ammo.bolinhas * 4 + p.ammo.osso * 8 + p.ammo.fogos;
+        if (totalAmmo < 30) extra.push(...G.items.filter(it => !it.taken && /racao|Racao|bolinhas|Bolinhas|osso|Ossos|fogos|Fogos/.test(it.t)).map(it => ({ k: 'item' + cell(it), cells: new Set([cell(it)]), label: 'munição ' + it.t, near: 16 })));
+        const tryGoals = (list) => { let best = null; for (const g of list) { if (bad(g.k)) continue; const path = bfs(G, c => g.cells.has(c)); if (path && (!g.near || path.length <= g.near) && (!best || path.length < best.path.length)) best = { g, path }; } return best; };
+        let b = tryGoals(extra); if (b) return b;
+        // chefe: ir atrás dos inimigos vivos
+        if (L.bossLevel) { const alive = G.enemies.filter(e => e.state !== 'down' && e.boss); b = tryGoals(alive.map(e => { const c = cell(e), set = new Set(); for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set.add(c + dx + dy * L.w); return { k: 'boss', cells: set, label: 'caçar o chefe' }; })); if (b) return b; }
+        b = tryGoals(keys); if (b) return b;
+        if (L.exit) { const ex = idx(L, L.exit.x, L.exit.y); const adj = new Set([ex + 1, ex - 1, ex + L.w, ex - L.w]); b = tryGoals([{ k: 'exit', cells: adj, label: 'ir para a SAÍDA', exit: true }]); if (b) return b; }
+        // nada alcançável: caçar inimigos restantes como último recurso
+        b = tryGoals(G.enemies.filter(e => e.state !== 'down').slice(0, 20).map(e => ({ k: 'en' + cell(e), cells: new Set([cell(e)]), label: 'caçar inimigo' })));
+        return b;
+      }
+
+      // ---------------- mira / combate ----------------
+      const angDiff = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
+      function turnTo(G, a, maxStep) { const d = angDiff(G.p.a, a); const step = Math.max(-maxStep, Math.min(maxStep, d)); APP.mdx += step / (APP.sens * (typeof SENS_K !== 'undefined' ? SENS_K : 0.0011)); return Math.abs(d); }
+      function visibleEnemies(G) {
+        const p = G.p; const out = [];
+        for (const e of G.enemies) { if (e.state === 'down') continue; const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < 15 && G.los(p.x, p.y, e.x, e.y)) out.push({ e, d }); }
+        return out.sort((a, b) => a.d - b.d);
+      }
+      function pickWeapon(G, vis) {
+        const p = G.p; if (G.time < R.wpnT) return; R.wpnT = G.time + 1.2;
+        const has = i => p.has[i] && G.ammoOK(i); const near = vis.length ? vis[0].d : 99;
+        let want = 2;
+        if (p.pw.rapadura > 0 && near < 1.6) want = 0;
+        else if (has(7) && vis.length >= 5 && near > 2.5) want = 7;
+        else if (has(6)) want = 6;
+        else if (has(5) && near > 3.5 && vis.some(v => v.e.D.hp >= 150)) want = 5;
+        else if (has(4)) want = 4;
+        else if (has(3)) want = 3;
+        else if (has(2)) want = 2;
+        else if (p.has[1]) want = 1; else want = 0;
+        if (want !== p.weapon && p.pend < 0) { APP.edge.slot = WEAPONS[want].slot; if (want === 1 || want === 0) { if (p.weapon !== want) APP.edge.slot = 1; } }
+      }
+
+      // ---------------- passo do robô ----------------
+      function levelStart(G) {
+        if (R.cur) finishLevelRec('abandonada');
+        R.cur = { id: G.L.def.id, nome: G.L.def.name, inicio: now(), gT0: 0, mortes: 0, travadas: 0, pulada: false, status: 'jogando', fps: [], semCaminho: 0, mapaTentativa: G.L.attempt };
+        R.path = null; R.goal = null; R.blockedGoals = {}; R.stuck = { t: 0, x: G.p.x, y: G.p.y, acc: 0, total: 0, wig: 0 }; R.useT = 0; R.wpnT = 0; R.lastCheck = 0; R.doorWait = 0;
+        if (R.god) G.p.god = true;
+        ev('FASE', 'começou ' + G.L.def.id + ' — ' + G.L.def.name);
+      }
+      function finishLevelRec(status) {
+        const G = R.lastG; const c = R.cur; if (!c) return;
+        c.status = status; c.fim = now();
+        if (G) { c.tempoJogo = G.levelTime.toFixed(1); c.derrubados = G.kills + '/' + G.totalKills; c.itens = G.itemsGot + '/' + G.totalItems; c.segredos = G.secretsGot + '/' + G.totalSecrets; c.saude = G.p.hp; }
+        c.fpsMedio = c.fps.length ? Math.round(c.fps.reduce((a, b) => a + b, 0) / c.fps.length) : null; delete c.fps;
+        R.levels.push(c); R.cur = null; ev('FASE', c.id + ' ' + status);
+      }
+      function sanity(G) {
+        const p = G.p, L = G.L;
+        if (!isFinite(p.x) || !isFinite(p.y) || !isFinite(p.a)) err('ESTADO', 'posição do jogador inválida (NaN)');
+        const ci = idx(L, Math.floor(p.x), Math.floor(p.y)); if (L.solid[ci]) err('COLISÃO', 'jogador dentro da parede em ' + Math.floor(p.x) + ',' + Math.floor(p.y));
+        for (const a in p.ammo) if (p.ammo[a] < 0) err('ESTADO', 'munição negativa: ' + a);
+        if (p.hp > 200 && !p.god) err('ESTADO', 'saúde acima de 200: ' + p.hp);
+        for (const e of G.enemies) { if (!isFinite(e.x) || !isFinite(e.y)) { err('ESTADO', 'inimigo com posição inválida: ' + e.type); break; } if (e.state !== 'down' && L.solid[idx(L, Math.floor(e.x), Math.floor(e.y))]) { err('COLISÃO', 'inimigo dentro da parede: ' + e.type + ' em ' + Math.floor(e.x) + ',' + Math.floor(e.y)); break; } }
+        for (const D of L.doors) if (!(D.open >= 0 && D.open <= 1)) { err('ESTADO', 'porta com abertura inválida'); break; }
+        if (G.projs.length > 400) err('DESEMPENHO', 'projéteis demais: ' + G.projs.length);
+      }
+      function step(dt) {
+        if (!R.on) return;
+        const st = APP.state;
+        R.menuT -= dt;
+        if (st !== 'play') { release(); }
+        if (st === 'title' && R.menuT <= 0) { press('Enter'); R.menuT = 0.4; return; }
+        if (st === 'menu' && R.menuT <= 0) { const mm = typeof mainMenu === 'function' ? mainMenu() : ['NOVO JOGO']; APP.sel = Math.max(0, mm.indexOf('NOVO JOGO')); press('Enter'); R.menuT = 0.4; return; }
+        if (st === 'episode' && R.menuT <= 0) { APP.sel = R.startEp; press('Enter'); R.menuT = 0.4; return; }
+        if (st === 'skill' && R.menuT <= 0) { APP.sel = R.skill; press('Enter'); R.menuT = 0.4; return; }
+        if (st === 'pause' && R.menuT <= 0) { APP.sel = 0; press('Enter'); R.menuT = 0.4; return; }
+        if (st === 'options' || st === 'help' || st === 'rec') { if (R.menuT <= 0) { press('Escape'); R.menuT = 0.4; } return; }
+        if (st === 'inter') { if (R.cur) finishLevelRec('concluída'); if (APP.t > 2.7 && R.menuT <= 0) { press('Enter'); R.menuT = 0.5; } return; }
+        if (st === 'text') { if (APP.t > 1.8 && R.menuT <= 0) { if (APP.ep >= 2) { R.finished = true; } press('Enter'); R.menuT = 0.5; } return; }
+        if (st !== 'play') return;
+        const G = APP.G; if (!G) return;
+        if (G !== R.lastG) { if (R.lastG && R.cur && R.lastG.n === G.n) { R.cur.mortes++; ev('MORTE', 'reiniciou ' + G.L.def.id); R.lastG = G; if (R.god) G.p.god = true; R.path = null; R.useT = 0; R.wpnT = 0; R.lastCheck = 0; } else { R.lastG = G; levelStart(G); } }
+        if (R.finished) return;
+        const p = G.p, L = G.L;
+        if (p.dead) { release(); if (p.deadT > 1.4 && R.menuT <= 0) { press('Space'); R.menuT = 1; } return; }
+        if (G.automap) G.automap = false;
+        // checagens a cada 1s de jogo
+        if (G.time - R.lastCheck > 1) { R.lastCheck = G.time; sanity(G); }
+        // limite de tempo
+        if (G.levelTime > 600) { err('TEMPO', L.def.id + ': mais de 10 minutos sem terminar — pulando'); R.cur.pulada = true; G.done = true; G.doneT = 0; return; }
+        // combate
+        const vis = visibleEnemies(G);
+        pickWeapon(G, vis);
+        release();
+        let fighting = false;
+        if (vis.length && vis[0].d < 11) {
+          fighting = true; const e = vis[0].e; const aim = Math.atan2(e.y - p.y, e.x - p.x);
+          const d = turnTo(G, aim, 0.18);
+          if (d < 0.09) APP.fireM = true;
+          const W = WEAPONS[p.weapon];
+          if (W.melee && vis[0].d > 0.9) APP.keys.KeyW = true; // chegar perto para morder
+          if ((W.proj === 'osso' || W.proj === 'uivo') && vis[0].d < 2.2) { APP.keys.KeyS = true; APP.fireM = false; }
+          if (W.id === 'sanfona' && vis[0].d < 2.2) APP.fireM = false;
+          APP.keys[(Math.floor(G.time * 0.7) % 2) ? 'KeyA' : 'KeyD'] = vis[0].d > 2;
+          if (vis[0].d > 6) fighting = false; // longe: atira andando
+        }
+        R.dbg = { f: fighting, v: vis.length, d: vis.length ? +vis[0].d.toFixed(1) : null, e: vis.length ? vis[0].e.type + ':' + vis[0].e.state + ':' + vis[0].e.hp : '', x: +p.x.toFixed(1), y: +p.y.toFixed(1), w: p.weapon, am: JSON.stringify(p.ammo) };
+        // navegação
+        R.pathT -= dt;
+        if (!R.path || R.pathT <= 0) {
+          const b = chooseGoal(G); R.pathT = 0.6;
+          if (!b) { R.path = null; if (++R.cur.semCaminho === 8) { err('MAPA', L.def.id + ': o robô não achou caminho para chave, saída ou chefe'); snap('sem caminho'); } if (R.cur.semCaminho > 40) { R.cur.pulada = true; ev('PULO', 'sem caminho, pulando a fase'); G.done = true; G.doneT = 0; } }
+          else { R.path = b.path; if (!R.goal || R.goal.k !== b.g.k) { R.goal = b.g; ev('OBJETIVO', b.g.label); R.stuck.acc = 0; } R.cur.semCaminho = 0; }
+        }
+        if (!R.path || fighting) { stuckCheck(G, dt, false); return; }
+        const W = L.w; const ci = idx(L, Math.floor(p.x), Math.floor(p.y));
+        let k = R.path.indexOf(ci); if (k < 0) { R.pathT = 0; k = 0; }
+        const nextI = R.path[Math.min(R.path.length - 1, k + 1)];
+        const nx = (nextI % W) + 0.5, ny = Math.floor(nextI / W) + 0.5;
+        // porta no caminho
+        const di = L.door[nextI];
+        if (di >= 0 && L.doors[di].open < 0.85) {
+          const d = turnTo(G, Math.atan2(ny - p.y, nx - p.x), 0.2);
+          R.doorWait += dt; if (R.doorWait > 8) { const D = L.doors[di]; err('PORTA', L.def.id + ': porta em ' + D.x + ',' + D.y + ' não abriu (chave ' + D.key + ', estado ' + D.state + ')'); R.doorWait = 0; R.blockedGoals[R.goal ? R.goal.k : '?'] = G.time + 15; R.path = null; }
+          if (Math.hypot(nx - p.x, ny - p.y) < 1.6 && d < 0.35) { if (G.time > R.useT) { APP.edge.use = true; R.useT = G.time + 0.6; } }
+          else APP.keys.KeyW = d < 0.5;
+          stuckCheck(G, dt, false); return;
+        }
+        R.doorWait = 0;
+        // chegou ao fim do caminho
+        if (k >= R.path.length - 1) {
+          if (R.goal && R.goal.exit) { const ex = L.exit; const d = turnTo(G, Math.atan2(ex.y + 0.5 - p.y, ex.x + 0.5 - p.x), 0.2); if (d < 0.25 && G.time > R.useT) { APP.edge.use = true; R.useT = G.time + 0.7; ev('SAÍDA', 'apertou o botão'); } }
+          else { APP.keys.KeyW = true; R.pathT = 0; }
+          stuckCheck(G, dt, true); return;
+        }
+        const look = R.path[Math.min(R.path.length - 1, k + 2)]; const lx = (look % W) + 0.5, ly = Math.floor(look / W) + 0.5;
+        const tgtA = Math.atan2((ny * 0.6 + ly * 0.4) - p.y, (nx * 0.6 + lx * 0.4) - p.x);
+        const d = turnTo(G, tgtA, 0.22);
+        if (!fighting) { APP.keys.KeyW = d < 0.7; APP.keys.ShiftLeft = vis.length === 0; }
+        // correção lateral para não raspar na quina
+        const cx = (ci % W) + 0.5, cy = Math.floor(ci / W) + 0.5; const perp = (p.x - cx) * Math.sin(tgtA) - (p.y - cy) * Math.cos(tgtA);
+        if (Math.abs(perp) > 0.18) APP.keys[perp > 0 ? 'KeyD' : 'KeyA'] = true;
+        stuckCheck(G, dt, true);
+      }
+      function stuckCheck(G, dt, moving) {
+        const S = R.stuck, p = G.p;
+        if (S.wig > 0) { S.wig -= dt; release(); APP.keys.KeyS = true; APP.keys[S.side ? 'KeyA' : 'KeyD'] = true; return; }
+        S.t += dt; if (S.t < 1.5) return;
+        const moved = Math.hypot(p.x - S.x, p.y - S.y); S.t = 0; S.x = p.x; S.y = p.y;
+        if (moved < 0.25 && moving) {
+          S.acc += 1.5; S.total += 1.5; S.wig = 0.5; S.side = Math.random() < 0.5;
+          if (S.acc >= 9) {
+            R.cur.travadas++; err('TRAVOU', G.L.def.id + ': travado em ' + Math.floor(p.x) + ',' + Math.floor(p.y) + ' tentando "' + (R.goal ? R.goal.label : '?') + '"');
+            if (R.goal) R.blockedGoals[R.goal.k] = G.time + 20; R.goal = null; R.path = null; S.acc = 0;
+          }
+          if (S.total > 90) { R.cur.pulada = true; ev('PULO', 'travou demais, pulando a fase'); snap('travou demais'); G.done = true; G.doneT = 0; S.total = 0; }
+        } else S.acc = Math.max(0, S.acc - 1.5);
+      }
+
+      // ---------------- liga no loop do jogo ----------------
+      const orig = frame;
+      window.frame = function (dt) {
+        const t = performance.now(); const fps = 1000 / Math.max(1, t - R.lastRaf); R.lastRaf = t;
+        if (R.on && R.cur && APP.state === 'play') { R.fpsAcc += fps; if (++R.fpsN >= 60) { R.cur.fps.push(R.fpsAcc / R.fpsN); if (R.fpsAcc / R.fpsN < 25) err('DESEMPENHO', 'FPS baixo (' + Math.round(R.fpsAcc / R.fpsN) + ') em ' + R.cur.id); R.fpsAcc = 0; R.fpsN = 0; } }
+        const n = R.on ? R.turbo : 1;
+        for (let i = 0; i < n; i++) {
+          try { step(dt); } catch (e) { err('ROBÔ', e.message, e.stack); }
+          const t1 = performance.now(); orig(dt);
+          if (APP.state !== 'play' && i > 0) break;
+        }
+        if (R.on && R.finished && APP.state === 'title') { R.on = false; release(); ev('FIM', 'campanha completa!'); render(); showReport(); }
+      };
+
+      // ---------------- relatório ----------------
+      function report() {
+        const errs = Object.values(R.errors);
+        const done = R.levels.filter(l => l.status === 'concluída');
+        const L = [];
+        L.push('DOOG — RELATÓRIO DO ROBÔ TESTADOR');
+        L.push('Data: ' + new Date().toLocaleString('pt-BR'));
+        L.push('Navegador: ' + navigator.userAgent);
+        L.push('Tela: ' + screen.width + 'x' + screen.height + ' · janela ' + innerWidth + 'x' + innerHeight + ' · página: ' + location.href);
+        L.push('Config: dificuldade ' + (SKILLS[R.skill] && SKILLS[R.skill].name) + ' · turbo x' + R.turbo + ' · invencível ' + (R.god ? 'sim' : 'não') + ' · começou no episódio ' + (R.startEp + 1));
+        L.push('Tempo real: ' + now());
+        L.push('');
+        L.push('RESUMO: ' + done.length + ' fases concluídas · ' + R.levels.filter(l => l.pulada).length + ' puladas · ' + errs.length + ' tipos de erro · ' + R.levels.reduce((s, l) => s + l.mortes, 0) + ' mortes' + (R.finished ? ' · CAMPANHA COMPLETA' : ''));
+        L.push('');
+        L.push('POR FASE:');
+        for (const l of R.levels.concat(R.cur ? [Object.assign({}, R.cur, { status: 'em andamento' })] : [])) L.push(`  ${l.id} ${l.nome} — ${l.status}${l.pulada ? ' (PULADA)' : ''} · tempo ${l.tempoJogo || '-'}s · derrubados ${l.derrubados || '-'} · itens ${l.itens || '-'} · segredos ${l.segredos || '-'} · mortes ${l.mortes} · travadas ${l.travadas} · fps ${l.fpsMedio || '-'}`);
+        L.push('');
+        L.push('ERROS (' + errs.length + '):');
+        if (!errs.length) L.push('  nenhum 🎉');
+        for (const e of errs) { L.push(`  [${e.tipo}] ${e.msg} — ${e.vezes}x, primeira vez em ${e.fase} aos ${e.primeira}`); if (e.stack) L.push('    ' + String(e.stack).split('\n').slice(0, 6).join('\n    ')); }
+        L.push('');
+        L.push('EVENTOS (últimos 150):');
+        for (const x of R.log.slice(-150)) L.push(`  ${x.t} ${x.fase} ${x.tipo}: ${x.msg}`);
+        if (R.shots.length) { L.push(''); L.push('CAPTURAS (imagens em base64):'); for (const s of R.shots) L.push(`  ${s.t} ${s.motivo}\n  ${s.img}`); }
+        return L.join('\n');
+      }
+      function download() {
+        const blob = new Blob([report()], { type: 'text/plain;charset=utf-8' }); const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = 'doog-relatorio-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.txt'; document.body.appendChild(a); a.click(); a.remove();
+      }
+      function showReport() { box.querySelector('#rr').value = report(); box.querySelector('#rrw').style.display = 'block'; }
+
+      // ---------------- painel ----------------
+      const box = document.createElement('div');
+      box.style.cssText = 'position:fixed;top:8px;right:8px;z-index:99999;width:260px;background:#2a1a0e;color:#f0e2c4;font:12px/1.4 monospace;border:2px solid #c98a3c;border-radius:6px;padding:8px;box-shadow:0 4px 16px #000a';
+      box.innerHTML = `<b style="color:#fad23c">🐕 DOOG Robô Testador</b>
+        <div style="margin:6px 0">Dificuldade <select id="rsk">${SKILLS.map((s, i) => `<option value="${i}"${i === 2 ? ' selected' : ''}>${i + 1}. ${s.name}</option>`).join('')}</select></div>
+        <div>Episódio inicial <select id="rep"><option value="0">1</option><option value="1">2</option><option value="2">3</option></select>
+        Turbo <select id="rtu"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+        <label style="display:block;margin:4px 0"><input type="checkbox" id="rgod" checked> invencível (testa o jogo todo sem morrer)</label>
+        <button id="rgo">▶ Iniciar</button> <button id="rst">■ Parar</button> <button id="rdl">⬇ Relatório</button>
+        <div id="rstat" style="margin-top:6px;white-space:pre-wrap;max-height:160px;overflow:auto;color:#e8d2a0"></div>
+        <div id="rrw" style="display:none;margin-top:6px"><textarea id="rr" style="width:100%;height:120px;font:10px monospace"></textarea><button id="rcp">Copiar</button></div>
+        <div style="margin-top:4px;color:#a08060;font-size:10px">Deixe esta aba aberta e visível enquanto o robô joga.</div>`;
+      document.body.appendChild(box);
+      box.querySelectorAll('button').forEach(b => b.style.cssText = 'background:#c98a3c;color:#1a0e06;border:0;border-radius:4px;padding:3px 7px;margin:2px 0;cursor:pointer;font:bold 11px monospace');
+      box.querySelector('#rgo').onclick = () => {
+        R.skill = +box.querySelector('#rsk').value; R.startEp = +box.querySelector('#rep').value; R.turbo = +box.querySelector('#rtu').value; R.god = box.querySelector('#rgod').checked;
+        if (!R.realT0) R.realT0 = performance.now(); R.finished = false; R.on = true;
+        try { SFX.init(); SFX.resume(); } catch (e) { }
+        if (APP.state === 'play' && APP.G && !R.cur) { R.lastG = null; }
+        if (APP.state !== 'play') { APP.G = null; go('title'); }
+        ev('INÍCIO', 'robô ligado');
+      };
+      box.querySelector('#rst').onclick = () => { R.on = false; release(); ev('PARADO', 'robô parado'); showReport(); };
+      box.querySelector('#rdl').onclick = () => { download(); showReport(); };
+      box.querySelector('#rcp').onclick = () => { const t = box.querySelector('#rr'); t.select(); try { navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand('copy'); } };
+      box.querySelector('#rtu').onchange = e => { R.turbo = +e.target.value; };
+      function render() {
+        const s = box.querySelector('#rstat'); if (!s) return;
+        const G = APP.G; const errs = Object.keys(R.errors).length;
+        s.textContent = (R.on ? '● jogando' : '○ parado') + (R.cur ? ' · ' + R.cur.id + ' ' + R.cur.nome : '') + '\n' +
+          (G ? `saúde ${G.p.hp} · derrubados ${G.kills}/${G.totalKills} · ${Math.floor(G.levelTime)}s\n` : '') +
+          `fases ok: ${R.levels.filter(l => l.status === 'concluída').length}/12 · erros: ${errs}\n` +
+          (R.goal ? 'objetivo: ' + R.goal.label + '\n' : '') +
+          R.log.slice(-5).map(x => x.t + ' ' + x.tipo + ': ' + x.msg).join('\n');
+      }
+      setInterval(render, 500);
+      render();
+    }
+  };
+  // roda no contexto da página (acesso às variáveis do jogo)
+  const s = document.createElement('script'); s.textContent = '(' + main.toString() + ')();'; (document.head || document.documentElement).appendChild(s); s.remove();
+})();
+
+}
 </script>
 </body>
 </html>
